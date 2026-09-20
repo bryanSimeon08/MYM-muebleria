@@ -16,7 +16,7 @@ const ICONS: Record<string, LucideIcon> = {
 
 export function CategoryIcons() {
   return (
-    <section className="bg-dot-pattern relative border-b bg-gradient-to-r from-primary/15 via-secondary/40 to-primary/15 text-primary/[0.08]">
+    <section className="relative">
       <div className="relative mx-auto grid max-w-6xl grid-cols-3 gap-3 px-4 py-8 sm:grid-cols-6 sm:gap-4">
         <WarmTooltipGroup delay={250} warmWindow={400}>
           {company.categories.map((cat, i) => {
