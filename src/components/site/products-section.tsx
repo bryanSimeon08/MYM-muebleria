@@ -46,9 +46,7 @@ export function ProductsSection() {
   ];
 
   return (
-    <section id="productos" className="relative overflow-hidden bg-gradient-to-b from-muted/50 to-background py-16">
-      <div className="bg-dot-pattern pointer-events-none absolute inset-0 text-primary/[0.05]" />
-
+    <section id="productos" className="relative py-16">
       <div className="relative mx-auto max-w-6xl px-4">
         <Reveal>
           <div className="max-w-2xl">

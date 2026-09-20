@@ -1,12 +1,11 @@
 import { company } from "@/data/company";
 import { Reveal } from "@/components/reactbits/Reveal";
+import { VideoPlayer } from "@/components/site/video-player";
 import { Target, ListChecks, Compass, Flag } from "lucide-react";
 
 export function AboutSection() {
   return (
-    <section id="nosotros" className="relative overflow-hidden py-16">
-      <div className="bg-dot-pattern pointer-events-none absolute inset-0 text-primary/[0.06]" />
-
+    <section id="nosotros" className="relative py-16">
       <div className="relative mx-auto max-w-6xl px-4">
         <div className="grid gap-10 md:grid-cols-2 md:items-start">
           <Reveal>
@@ -32,18 +31,11 @@ export function AboutSection() {
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                   Video representativo
                 </h3>
-                <video
-                  controls
-                  loop
-                  autoPlay
-                  muted
-                  playsInline
-                  preload="auto"
+                <VideoPlayer
+                  src="/videos/entrevista-taller.mp4"
                   poster="/images/entrevista-poster.jpg"
                   className="mt-3 aspect-video w-full rounded-lg border bg-black object-cover"
-                >
-                  <source src="/videos/entrevista-taller.mp4" type="video/mp4" />
-                </video>
+                />
               </div>
             </Reveal>
 
