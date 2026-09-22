@@ -1,8 +1,16 @@
 import { company } from "@/data/company";
 import { Separator } from "@/components/ui/separator";
 import { Reveal } from "@/components/reactbits/Reveal";
-import { Users, Handshake, Clapperboard } from "lucide-react";
+import { Users, Handshake, Clapperboard, Quote, Star } from "lucide-react";
 import LogoLoop from "@/components/reactbits/LogoLoop";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@/components/ui/carousel";
 
 const clientVideos = [
   { src: "/videos/cliente-1.mp4", title: "Closet instalado" },
@@ -12,9 +20,7 @@ const clientVideos = [
 
 export function ClientsAlliesSection() {
   return (
-    <section className="relative overflow-hidden py-16">
-      <div className="brand-ribbon pointer-events-none absolute -right-24 top-0 h-64 w-96 bg-gradient-to-bl from-secondary to-primary/40 opacity-40" />
-
+    <section className="relative py-16">
       <div className="relative mx-auto max-w-6xl px-4">
         <div>
           <Reveal>
@@ -43,6 +49,58 @@ export function ClientsAlliesSection() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={0.2}>
+            <div className="mt-10">
+              <div className="flex items-center gap-2 text-primary">
+                <Quote className="size-4" />
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  Testimonios
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Lo que dicen quienes ya confiaron en nuestro trabajo.
+              </p>
+              <Carousel
+                opts={{ align: "start", loop: true }}
+                className="mt-4 px-1 sm:px-10"
+              >
+                <CarouselContent>
+                    {company.testimonials.map((t) => (
+                      <CarouselItem
+                        key={t.name}
+                        className="sm:basis-1/2 lg:basis-1/3"
+                      >
+                        <SpotlightCard
+                          className="h-full rounded-xl p-0"
+                          spotlightColor="rgba(13, 148, 136, 0.2)"
+                        >
+                          <div className="group flex h-full flex-col rounded-xl border-t-4 border-t-transparent bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-t-primary hover:shadow-lg hover:shadow-primary/10">
+                            <Quote className="size-5 shrink-0 text-primary/40 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-125 group-hover:text-primary/70" />
+                            <p className="mt-2 flex-1 text-sm text-muted-foreground">
+                              “{t.quote}”
+                            </p>
+                            <div className="mt-4 flex items-center justify-between gap-2">
+                              <div>
+                                <p className="text-sm font-semibold">{t.name}</p>
+                                <p className="text-xs text-muted-foreground">{t.location}</p>
+                              </div>
+                              <div className="flex shrink-0 gap-0.5 text-secondary-foreground transition-transform duration-300 group-hover:scale-110">
+                                {Array.from({ length: t.rating }).map((_, s) => (
+                                  <Star key={s} className="size-3.5 fill-current" />
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </SpotlightCard>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                <CarouselPrevious className="border-primary/30 text-primary" />
+                <CarouselNext className="border-primary/30 text-primary" />
+              </Carousel>
+            </div>
+          </Reveal>
 
           <Reveal delay={0.15}>
             <div className="mt-10">
@@ -102,6 +160,7 @@ export function ClientsAlliesSection() {
                   src: a.logo,
                   alt: a.name,
                   title: a.name,
+                  href: a.url,
                 }))}
                 speed={70}
                 direction="left"

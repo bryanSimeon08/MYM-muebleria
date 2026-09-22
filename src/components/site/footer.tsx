@@ -79,7 +79,13 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {company.name}. Proyecto académico —
             Herramientas de Desarrollo, UTP.
           </p>
-          <div className="relative h-8 w-32 rounded-md bg-white p-1.5">
+          <a
+            href="https://www.utp.edu.pe/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Universidad Tecnológica del Perú"
+            className="relative h-8 w-32 rounded-md bg-white p-1.5 transition-opacity hover:opacity-90"
+          >
             <Image
               src="/images/utp-logo.webp"
               alt="Universidad Tecnológica del Perú"
@@ -87,7 +93,7 @@ export function SiteFooter() {
               sizes="128px"
               className="object-contain p-1"
             />
-          </div>
+          </a>
         </div>
       </div>
     </footer>

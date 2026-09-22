@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import FloatingLines from "@/components/reactbits/FloatingLines";
 import DepthCarousel from "@/components/reactbits/DepthCarousel";
-import { SectionDivider } from "@/components/site/section-divider";
 import { company } from "@/data/company";
 import { MessageCircle, Hammer } from "lucide-react";
 
@@ -65,8 +64,8 @@ export function Hero() {
         />
       </div>
 
-      {/* Velo apenas perceptible, solo para que el texto no choque con una línea */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-background/10 to-background/30" />
+      {/* Velo apenas perceptible, solo para que el texto no choque con una línea; se funde con el verde claro que sigue en el resto de la página */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-background/10 to-secondary/45" />
 
       {/* Cinta diagonal de marca, inspirada en el flyer de la empresa */}
       <div className="brand-ribbon pointer-events-none absolute -right-10 -top-24 h-72 w-full bg-gradient-to-br from-primary to-secondary opacity-20 sm:h-96" />
@@ -137,8 +136,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      <SectionDivider className="text-background" />
     </section>
   );
 }

@@ -78,6 +78,72 @@ taller y mueblería de referencia en Lima Provincia.`,
       description: "Servicio de armado de muebles en el domicilio del cliente.",
     },
   ],
+  // Testimonios ilustrativos (redactados para la demo web, no citas textuales verificadas).
+  testimonials: [
+    {
+      name: "Rosa Huamán",
+      location: "Quilmaná, Cañete",
+      quote:
+        "Les encargué mi ropero y quedó exactamente como lo imaginé. El acabado en melamina se ve fino y aprovecharon bien cada centímetro de mi cuarto.",
+      rating: 5,
+    },
+    {
+      name: "Jorge Salvatierra",
+      location: "San Vicente de Cañete",
+      quote:
+        "Muy buena atención desde la cotización hasta la instalación. El mueble de cocina llegó a tiempo y el equipo fue puntual para el armado en casa.",
+      rating: 5,
+    },
+    {
+      name: "Milagros Ccorimanya",
+      location: "Imperial, Cañete",
+      quote:
+        "Necesitaba un closet a la medida para un espacio bien reducido y lo resolvieron perfecto. Se nota la experiencia trabajando proyectos personalizados.",
+      rating: 5,
+    },
+    {
+      name: "Édgar Palomino",
+      location: "Quilmaná, Cañete",
+      quote:
+        "El repostero que hicieron para mi cocina superó lo que esperaba por el precio. Buen material, buen sellado y me explicaron bien las medidas antes de fabricar.",
+      rating: 4,
+    },
+    {
+      name: "Katherine Vilca",
+      location: "Nuevo Imperial, Cañete",
+      quote:
+        "Compré una cama con cajones para aprovechar espacio y el resultado fue muy sólido. Respondieron rápido por WhatsApp durante todo el proceso.",
+      rating: 5,
+    },
+    {
+      name: "Luis Arapa",
+      location: "Quilmaná, Cañete",
+      quote:
+        "Pedí un mueble de comedor a medida y quedó tal cual lo conversamos. Cumplieron con el tiempo de entrega que me dijeron desde el inicio.",
+      rating: 5,
+    },
+    {
+      name: "Fiorella Mendoza",
+      location: "San Vicente de Cañete",
+      quote:
+        "Renové toda mi cocina con ellos. El trato fue cercano y honesto en el precio, y el mueble se ve mucho más fino de lo que esperaba.",
+      rating: 5,
+    },
+    {
+      name: "Renzo Quispe",
+      location: "Imperial, Cañete",
+      quote:
+        "Buen servicio de armado e instalación, llegaron puntuales y dejaron todo limpio. Recomendado si buscas un trabajo prolijo.",
+      rating: 4,
+    },
+    {
+      name: "Doris Ñahui",
+      location: "Quilmaná, Cañete",
+      quote:
+        "Cotizaron rápido por WhatsApp y me asesoraron bien con las medidas de mi ropero. Muy conformes con el resultado final.",
+      rating: 5,
+    },
+  ],
   clients: [
     {
       type: "Público particular",
@@ -99,10 +165,30 @@ taller y mueblería de referencia en Lima Provincia.`,
     { name: "Comedor", icon: "dining" as const },
   ],
   allies: [
-    { name: "Pelikano", description: "Paneles decorativos", logo: "/images/aliado-pelikano.png" },
-    { name: "Paneles Andinos", description: "Paneles y melamina", logo: "/images/aliado-paneles-andinos.png" },
-    { name: "Melamina Vesto", description: "Proveedor de melamina", logo: "/images/aliado-melamina-vesto.png" },
-    { name: "Tableros Hispanos", description: "Proveedor de tableros", logo: "/images/aliado-tableros-hispanos.png" },
+    {
+      name: "Pelikano",
+      description: "Paneles decorativos",
+      logo: "/images/aliado-pelikano.png",
+      url: "https://www.pelikano.com/",
+    },
+    {
+      name: "Paneles Andinos",
+      description: "Paneles y melamina",
+      logo: "/images/aliado-paneles-andinos.png",
+      url: "https://www.facebook.com/p/Paneles-andinos-100050318328884/?locale=es_LA",
+    },
+    {
+      name: "Melamina Vesto",
+      description: "Proveedor de melamina",
+      logo: "/images/aliado-melamina-vesto.png",
+      url: "https://arauco.com/peru/marcas/vesto/",
+    },
+    {
+      name: "Tableros Hispanos",
+      description: "Proveedor de tableros",
+      logo: "/images/aliado-tableros-hispanos.png",
+      url: "https://tableroshispanos.es/",
+    },
   ],
 } as const;
 
