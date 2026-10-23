@@ -1,4 +1,4 @@
-# M&M Mueblería – Catálogo web
+# M&M Mueblería – Catálogo web oficial
 
 Sitio web de **M&M Mueblería y Taller en Melamine** (Quilmaná, Cañete, Lima): catálogo de muebles en melamina por categorías y canal de cotización por WhatsApp.
 
