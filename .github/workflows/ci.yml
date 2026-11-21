@@ -1,0 +1,27 @@
+# Integración continua (semana 13): en cada Pull Request hacia develop o
+# master se repiten las verificaciones del capítulo 5 (lint, tipos y build),
+# para que una rama que no compila no se pueda integrar sin que se note.
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [develop, master]
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Análisis estático (ESLint)
+        run: npm run lint
+      - name: Verificación de tipos (TypeScript)
+        run: npm run typecheck
+      - name: Compilación de producción
+        run: npm run build
