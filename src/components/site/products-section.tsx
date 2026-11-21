@@ -26,6 +26,8 @@ const PRODUCT_IMAGES: Record<string, string> = {
   Closets: "/images/closet-4.jpg",
   "Muebles de cocina": "/images/cocina-3.jpg",
   "Armado e instalación": "/images/armado-1.jpg",
+  "Comedores y muebles de sala": "/images/comedor-sala-1.jpg",
+  "Cotización de proyectos a medida": "/images/cotizacion-1.jpg",
 };
 
 const PRODUCT_ICONS: Record<string, LucideIcon> = {
