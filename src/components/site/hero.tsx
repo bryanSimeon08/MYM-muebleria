@@ -3,27 +3,8 @@
 import { Button } from "@/components/ui/button";
 import FloatingLines from "@/components/reactbits/FloatingLines";
 import DepthCarousel from "@/components/reactbits/DepthCarousel";
-import { company } from "@/data/company";
+import { whatsappHref } from "@/lib/whatsapp";
 import { MessageCircle, Hammer } from "lucide-react";
-
-// Fotos propias para la grilla de fondo (GridMotion) — se repiten para llenar
-// las 28 celdas de la grilla.
-const heroBackgroundImages = [
-  "/images/ropero-1.png",
-  "/images/cama-1.jpg",
-  "/images/closet-4.jpg",
-  "/images/repostero-1.jpg",
-  "/images/cocina-3.jpg",
-  "/images/ropero-2.png",
-  "/images/cama-3.jpg",
-  "/images/closet-3.jpg",
-  "/images/repostero-3.jpg",
-  "/images/cocina-1.png",
-  "/images/ropero-3.png",
-  "/images/cama-2.jpg",
-  "/images/closet-1.jpg",
-  "/images/repostero-2.jpg",
-];
 
 const slides = [
   { image: "/images/ropero-2.png", alt: "Roperos a medida" },
@@ -36,13 +17,6 @@ const slides = [
   { image: "/images/closet-3.jpg", alt: "Closets con espejo" },
   { image: "/images/repostero-3.jpg", alt: "Reposteros" },
 ];
-
-function whatsappHref() {
-  const digits = company.whatsapp[0].replace(/\D/g, "");
-  return `https://wa.me/51${digits}?text=${encodeURIComponent(
-    "Hola, quisiera cotizar un mueble a medida."
-  )}`;
-}
 
 export function Hero() {
   return (
