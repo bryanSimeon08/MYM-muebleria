@@ -16,6 +16,7 @@ import {
   useRef,
   useState,
 } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
   AnimatePresence,
@@ -87,7 +88,43 @@ const LAYER = {
 
 const GroupContext = createContext(null);
 
-export const WarmTooltipGroup = forwardRef(function WarmTooltipGroup(
+// Tipos públicos: el archivo usa @ts-nocheck, pero sin estas firmas TypeScript
+// infería todas las props como obligatorias y `next build` fallaba al compilar
+// category-icons.tsx (Conflicto 01 del capítulo 5).
+type TooltipSide = "top" | "bottom" | "left" | "right";
+
+export type WarmTooltipGroupProps = {
+  delay?: number;
+  warmWindow?: number;
+  travel?: number;
+  lean?: number;
+  onWarmChange?: (warm: boolean) => void;
+  children?: ReactNode;
+};
+
+export type WarmTooltipProps = {
+  content: ReactNode;
+  shortcut?: string;
+  children: ReactElement;
+  side?: TooltipSide;
+  delay?: number;
+  warmWindow?: number;
+  surfaceColor?: string;
+  inkColor?: string;
+  size?: keyof typeof SIZES;
+  radius?: number;
+  gap?: number;
+  arrow?: boolean;
+  popDuration?: number;
+  popScale?: number;
+  popBlur?: number;
+  showFuse?: boolean;
+  longPress?: number;
+  disabled?: boolean;
+  className?: string;
+};
+
+export const WarmTooltipGroup = forwardRef<unknown, WarmTooltipGroupProps>(function WarmTooltipGroup(
   { delay = 400, warmWindow = 300, travel = 320, lean = 0, onWarmChange, children },
   ref
 ) {
@@ -560,7 +597,7 @@ export default function WarmTooltip({
   longPress = 500,
   disabled = false,
   className = "",
-}) {
+}: WarmTooltipProps) {
   const context = useContext(GroupContext);
   const props = {
     content,
