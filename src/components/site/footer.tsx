@@ -1,4 +1,5 @@
-import { Mail, Phone, MapPin } from "lucide-react";
+import Link from "next/link";
+import { Mail, Phone, MapPin, UserRound } from "lucide-react";
 import { TikTokIcon } from "@/components/site/tiktok-icon";
 import { FacebookIcon } from "@/components/site/facebook-icon";
 import { company } from "@/data/company";
@@ -35,18 +36,20 @@ export function SiteFooter() {
               <li className="flex items-center gap-2">
                 <Mail className="size-4 shrink-0" /> {company.contactEmail}
               </li>
+              <li className="flex items-center gap-2">
+                <UserRound className="size-4 shrink-0" /> {company.contactPerson.name} ({company.contactPerson.role})
+              </li>
             </ul>
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-white">Contacto real (trabajador)</p>
-            <p className="mt-3 text-sm text-white/70">
-              {company.contactPerson.name}
-              <br />
-              {company.contactPerson.role}
-              <br />
-              {company.contactEmail}
-            </p>
+            <p className="text-sm font-semibold text-white">Tienda</p>
+            <ul className="mt-3 space-y-2 text-sm text-white/70">
+              <li><Link href="/tienda" className="hover:text-white">Catálogo y precios</Link></li>
+              <li><Link href="/cotizar" className="hover:text-white">Cotizar a medida</Link></li>
+              <li><Link href="/carrito" className="hover:text-white">Carrito de compras</Link></li>
+              <li><Link href="/cuenta" className="hover:text-white">Mi cuenta y pedidos</Link></li>
+            </ul>
           </div>
 
           <div>

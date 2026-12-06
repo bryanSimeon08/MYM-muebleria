@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { X, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
@@ -12,26 +13,18 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Mail, Lock, User, LogIn, UserPlus, ArrowRight, X } from "lucide-react";
-import Image from "next/image";
+import { LoginForm, RegisterForm } from "@/components/auth/auth-forms";
 
 /**
- * Solo interfaz visual de login/registro (elemento #13 del Avance 1).
- * Todavía no se conecta a Supabase Auth ni valida nada.
+ * Inicio de sesión y registro en diálogos (v2.0.0). Antes solo mostraban un
+ * aviso (Conflicto 04); ahora llaman a las Server Actions de app/actions/auth
+ * que validan contra PostgreSQL y crean la cookie de sesión.
  */
-function FieldIcon({ icon: Icon }: { icon: typeof Mail }) {
-  return (
-    <Icon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-  );
-}
-
 function DialogBrandHeader({
-  eyebrow,
   title,
   description,
   onClose,
 }: {
-  eyebrow: string;
   title: string;
   description: string;
   onClose: () => void;
@@ -49,9 +42,7 @@ function DialogBrandHeader({
       <div className="relative flex size-11 items-center justify-center overflow-hidden rounded-full bg-white shadow-md">
         <Image src="/images/logo-mark.png" alt="Logo M&M" fill sizes="44px" className="object-contain p-1.5" />
       </div>
-      <p className="mt-3 text-xs font-medium uppercase tracking-wide text-white/70">
-        {eyebrow}
-      </p>
+      <p className="mt-3 text-xs font-medium uppercase tracking-wide text-white/70">M&M Mueblería</p>
       <DialogHeader className="mt-0.5 text-left">
         <DialogTitle className="text-white">{title}</DialogTitle>
         <DialogDescription className="text-white/80">{description}</DialogDescription>
@@ -61,47 +52,23 @@ function DialogBrandHeader({
 }
 
 export function AuthDialogs() {
+  const pathname = usePathname();
   const [loginOpen, setLoginOpen] = useState(false);
   const [registerOpen, setRegisterOpen] = useState(false);
 
   return (
     <div className="flex items-center gap-2">
       <Dialog open={loginOpen} onOpenChange={setLoginOpen}>
-        <DialogTrigger render={<Button variant="ghost" size="sm" />}>
-          Ingresar
-        </DialogTrigger>
-        <DialogContent showCloseButton={false} className="overflow-hidden sm:max-w-sm">
+        <DialogTrigger render={<Button variant="ghost" size="sm" />}>Ingresar</DialogTrigger>
+        <DialogContent showCloseButton={false} className="max-h-[92vh] overflow-y-auto sm:max-w-sm">
           <DialogBrandHeader
-            eyebrow="M&M Mueblería"
             title="Iniciar sesión"
-            description="Ingresa a tu cuenta para ver tus pedidos y cotizaciones."
+            description="Ingresa para comprar, pagar en línea y ver tus pedidos y cotizaciones."
             onClose={() => setLoginOpen(false)}
           />
-          <form className="flex flex-col gap-4 px-0.5" onSubmit={(e) => e.preventDefault()}>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="login-email">Correo</Label>
-              <div className="relative">
-                <FieldIcon icon={Mail} />
-                <Input id="login-email" type="email" placeholder="tucorreo@correo.com" className="pl-9" />
-              </div>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="login-password">Contraseña</Label>
-                <a href="#" className="text-xs text-primary hover:underline">
-                  ¿Olvidaste tu contraseña?
-                </a>
-              </div>
-              <div className="relative">
-                <FieldIcon icon={Lock} />
-                <Input id="login-password" type="password" placeholder="••••••••" className="pl-9" />
-              </div>
-            </div>
-            <Button type="submit" size="lg" className="mt-1 shadow-md shadow-primary/20">
-              <LogIn className="size-4" />
-              Ingresar
-            </Button>
-          </form>
+          <div className="px-0.5">
+            <LoginForm next={pathname} idPrefix="dlg-login" />
+          </div>
           <p className="mt-1 text-center text-sm text-muted-foreground">
             ¿Aún no tienes cuenta?{" "}
             <button
@@ -119,43 +86,16 @@ export function AuthDialogs() {
       </Dialog>
 
       <Dialog open={registerOpen} onOpenChange={setRegisterOpen}>
-        <DialogTrigger render={<Button size="sm" />}>
-          Registrarse
-        </DialogTrigger>
-        <DialogContent showCloseButton={false} className="overflow-hidden sm:max-w-sm">
+        <DialogTrigger render={<Button size="sm" />}>Registrarse</DialogTrigger>
+        <DialogContent showCloseButton={false} className="max-h-[92vh] overflow-y-auto sm:max-w-sm">
           <DialogBrandHeader
-            eyebrow="M&M Mueblería"
             title="Crear cuenta"
-            description="Regístrate para hacer seguimiento a tus pedidos y cotizaciones."
+            description="Regístrate para comprar en línea y hacer seguimiento a tus pedidos."
             onClose={() => setRegisterOpen(false)}
           />
-          <form className="flex flex-col gap-4 px-0.5" onSubmit={(e) => e.preventDefault()}>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="register-name">Nombre completo</Label>
-              <div className="relative">
-                <FieldIcon icon={User} />
-                <Input id="register-name" placeholder="Tu nombre" className="pl-9" />
-              </div>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="register-email">Correo</Label>
-              <div className="relative">
-                <FieldIcon icon={Mail} />
-                <Input id="register-email" type="email" placeholder="tucorreo@correo.com" className="pl-9" />
-              </div>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="register-password">Contraseña</Label>
-              <div className="relative">
-                <FieldIcon icon={Lock} />
-                <Input id="register-password" type="password" placeholder="••••••••" className="pl-9" />
-              </div>
-            </div>
-            <Button type="submit" size="lg" className="mt-1 shadow-md shadow-primary/20">
-              <UserPlus className="size-4" />
-              Crear cuenta
-            </Button>
-          </form>
+          <div className="px-0.5">
+            <RegisterForm next={pathname} idPrefix="dlg-register" />
+          </div>
           <p className="mt-1 text-center text-sm text-muted-foreground">
             ¿Ya tienes cuenta?{" "}
             <button

@@ -3,27 +3,9 @@
 import { Button } from "@/components/ui/button";
 import FloatingLines from "@/components/reactbits/FloatingLines";
 import DepthCarousel from "@/components/reactbits/DepthCarousel";
-import { company } from "@/data/company";
-import { MessageCircle, Hammer } from "lucide-react";
-
-// Fotos propias para la grilla de fondo (GridMotion) — se repiten para llenar
-// las 28 celdas de la grilla.
-const heroBackgroundImages = [
-  "/images/ropero-1.png",
-  "/images/cama-1.jpg",
-  "/images/closet-4.jpg",
-  "/images/repostero-1.jpg",
-  "/images/cocina-3.jpg",
-  "/images/ropero-2.png",
-  "/images/cama-3.jpg",
-  "/images/closet-3.jpg",
-  "/images/repostero-3.jpg",
-  "/images/cocina-1.png",
-  "/images/ropero-3.png",
-  "/images/cama-2.jpg",
-  "/images/closet-1.jpg",
-  "/images/repostero-2.jpg",
-];
+import { whatsappHref } from "@/lib/whatsapp";
+import Link from "next/link";
+import { MessageCircle, Hammer, ShoppingBag } from "lucide-react";
 
 const slides = [
   { image: "/images/ropero-2.png", alt: "Roperos a medida" },
@@ -36,13 +18,6 @@ const slides = [
   { image: "/images/closet-3.jpg", alt: "Closets con espejo" },
   { image: "/images/repostero-3.jpg", alt: "Reposteros" },
 ];
-
-function whatsappHref() {
-  const digits = company.whatsapp[0].replace(/\D/g, "");
-  return `https://wa.me/51${digits}?text=${encodeURIComponent(
-    "Hola, quisiera cotizar un mueble a medida."
-  )}`;
-}
 
 export function Hero() {
   return (
@@ -88,8 +63,9 @@ export function Hero() {
             espacio real de tu casa.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button size="lg" nativeButton={false} className="shadow-md shadow-primary/20" render={<a href="#productos" />}>
-              Ver productos
+            <Button size="lg" nativeButton={false} className="shadow-md shadow-primary/20" render={<Link href="/tienda" />}>
+              <ShoppingBag className="size-4" />
+              Comprar en la tienda
             </Button>
             <Button
               size="lg"

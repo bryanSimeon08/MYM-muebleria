@@ -5,6 +5,7 @@
 // propio: el sitio ya tiene los suyos en Navbar/footer).
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import Link from "next/link";
 import "./PillNav.css";
 
 export interface PillNavItem {
@@ -111,7 +112,7 @@ export default function PillNav({
         <ul className="pill-list" role="menubar">
           {items.map((item, i) => (
             <li key={item.href} role="none">
-              <a
+              <Link
                 role="menuitem"
                 href={item.href}
                 className={`pill${activeHref === item.href ? " is-active" : ""}`}
@@ -131,7 +132,7 @@ export default function PillNav({
                     {item.label}
                   </span>
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
