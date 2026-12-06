@@ -1,15 +1,17 @@
-import { Navbar } from "@/components/site/navbar";
+import { SiteHeader } from "@/components/site/site-header";
 import { Hero } from "@/components/site/hero";
 import { CategoryIcons } from "@/components/site/category-icons";
 import { AboutSection } from "@/components/site/about-section";
 import { ProductsSection } from "@/components/site/products-section";
 import { ClientsAlliesSection } from "@/components/site/clients-allies-section";
 import { SiteFooter } from "@/components/site/footer";
+import { listarCategorias, productosDestacados } from "@/lib/catalogo";
 
-export default function Home() {
+export default async function Home() {
+  const [categorias, destacados] = await Promise.all([listarCategorias(), productosDestacados(8)]);
   return (
     <>
-      <Navbar />
+      <SiteHeader />
       <main className="flex-1">
         <Hero />
         <div className="relative overflow-hidden bg-gradient-to-b from-secondary/45 via-background to-secondary/25">
@@ -19,9 +21,11 @@ export default function Home() {
           <div className="pointer-events-none absolute left-1/4 top-[70%] size-72 rounded-full bg-primary/20 blur-3xl" />
           <div className="pointer-events-none absolute right-1/3 top-[92%] size-64 rounded-full bg-[#84cc16]/25 blur-3xl" />
           <div className="relative">
-            <CategoryIcons />
+            <CategoryIcons
+              categorias={categorias.map((c) => ({ nombre: c.nombre, slug: c.slug, icono: c.icono, total: c._count.productos }))}
+            />
+            <ProductsSection destacados={destacados} />
             <AboutSection />
-            <ProductsSection />
             <ClientsAlliesSection />
           </div>
         </div>

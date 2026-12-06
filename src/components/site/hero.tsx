@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import FloatingLines from "@/components/reactbits/FloatingLines";
 import DepthCarousel from "@/components/reactbits/DepthCarousel";
 import { whatsappHref } from "@/lib/whatsapp";
-import { MessageCircle, Hammer } from "lucide-react";
+import Link from "next/link";
+import { MessageCircle, Hammer, ShoppingBag } from "lucide-react";
 
 const slides = [
   { image: "/images/ropero-2.png", alt: "Roperos a medida" },
@@ -62,8 +63,9 @@ export function Hero() {
             espacio real de tu casa.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button size="lg" nativeButton={false} className="shadow-md shadow-primary/20" render={<a href="#productos" />}>
-              Ver productos
+            <Button size="lg" nativeButton={false} className="shadow-md shadow-primary/20" render={<Link href="/tienda" />}>
+              <ShoppingBag className="size-4" />
+              Comprar en la tienda
             </Button>
             <Button
               size="lg"
