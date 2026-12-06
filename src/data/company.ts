@@ -197,5 +197,4 @@ export const navLinks = [
   { label: "Nosotros", href: "/#nosotros" },
   { label: "Tienda", href: "/tienda" },
   { label: "Cotizar", href: "/cotizar" },
-  { label: "Contacto", href: "#contacto" },
 ] as const;
