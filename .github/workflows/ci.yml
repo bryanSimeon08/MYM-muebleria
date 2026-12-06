@@ -1,6 +1,8 @@
 # Integración continua (semana 13): en cada Pull Request hacia develop o
 # master se repiten las verificaciones del capítulo 5 (lint, tipos y build),
 # para que una rama que no compila no se pueda integrar sin que se note.
+# Desde la v2.0.0 también se levanta un PostgreSQL de prueba y se aplican las
+# migraciones y el seed de Prisma, para detectar migraciones rotas antes del merge.
 name: CI
 
 on:
@@ -12,6 +14,25 @@ on:
 jobs:
   verificar:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: mym
+          POSTGRES_PASSWORD: mym_ci
+          POSTGRES_DB: mym_muebleria
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mym -d mym_muebleria"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Valores solo para CI: base de datos efímera del servicio de arriba.
+      DATABASE_URL: postgresql://mym:mym_ci@localhost:5432/mym_muebleria
+      AUTH_SECRET: ci-solo-pruebas-no-usar-en-produccion-0123456789
+      APP_URL: http://localhost:3000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +40,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Migraciones de base de datos (Prisma)
+        run: npx prisma migrate deploy
+      - name: Datos de demostración (seed)
+        run: npm run db:seed
       - name: Análisis estático (ESLint)
         run: npm run lint
       - name: Verificación de tipos (TypeScript)

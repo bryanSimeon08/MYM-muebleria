@@ -193,8 +193,8 @@ taller y mueblería de referencia en Lima Provincia.`,
 } as const;
 
 export const navLinks = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Nosotros", href: "#nosotros" },
-  { label: "Productos", href: "#productos" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Inicio", href: "/" },
+  { label: "Nosotros", href: "/#nosotros" },
+  { label: "Tienda", href: "/tienda" },
+  { label: "Cotizar", href: "/cotizar" },
 ] as const;

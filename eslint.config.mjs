@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     // reglas del proyecto; el código propio (src/app, src/components/site,
     // src/components/ui, src/data, src/lib) sí se analiza completo.
     "src/components/reactbits/**",
+    // Cliente de Prisma generado automáticamente (npm run postinstall).
+    "src/generated/**",
   ]),
 ]);
 
