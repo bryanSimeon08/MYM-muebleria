@@ -1,0 +1,187 @@
+// Modelo de datos de la tienda en línea de M&M Mueblería (v2.0.0).
+// Las tablas y columnas se guardan en snake_case (modelo físico) y en el
+// código se usan nombres en español (modelo lógico).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Rol {
+  CLIENTE
+  ADMIN
+}
+
+enum EstadoPedido {
+  PENDIENTE_PAGO
+  PAGADO
+  EN_FABRICACION
+  LISTO_ENTREGA
+  ENTREGADO
+  CANCELADO
+}
+
+enum MetodoEntrega {
+  DELIVERY
+  RECOJO_TALLER
+}
+
+enum ProveedorPago {
+  MERCADO_PAGO
+  SIMULADO
+}
+
+enum EstadoPago {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+}
+
+enum EstadoCotizacion {
+  NUEVA
+  EN_REVISION
+  RESPONDIDA
+  CERRADA
+}
+
+model Usuario {
+  id           String       @id @default(cuid())
+  nombre       String
+  email        String       @unique
+  passwordHash String       @map("password_hash")
+  telefono     String?
+  rol          Rol          @default(CLIENTE)
+  creadoEn     DateTime     @default(now()) @map("creado_en")
+  pedidos      Pedido[]
+  cotizaciones Cotizacion[]
+
+  @@map("usuarios")
+}
+
+model Categoria {
+  id          Int        @id @default(autoincrement())
+  nombre      String     @unique
+  slug        String     @unique
+  descripcion String
+  icono       String
+  imagen      String
+  orden       Int        @default(0)
+  productos   Producto[]
+
+  @@map("categorias")
+}
+
+model Producto {
+  id             Int             @id @default(autoincrement())
+  categoriaId    Int             @map("categoria_id")
+  categoria      Categoria       @relation(fields: [categoriaId], references: [id])
+  nombre         String
+  slug           String          @unique
+  descripcion    String
+  precio         Decimal         @db.Decimal(10, 2)
+  precioAnterior Decimal?        @map("precio_anterior") @db.Decimal(10, 2)
+  stock          Int             @default(0)
+  medidas        String
+  material       String
+  color          String
+  tiempoEntrega  String          @map("tiempo_entrega")
+  imagenes       String[]
+  destacado      Boolean         @default(false)
+  activo         Boolean         @default(true)
+  creadoEn       DateTime        @default(now()) @map("creado_en")
+  actualizadoEn  DateTime        @updatedAt @map("actualizado_en")
+  detalles       DetallePedido[]
+
+  @@index([categoriaId])
+  @@map("productos")
+}
+
+model Pedido {
+  id             String          @id @default(cuid())
+  numero         Int             @unique @default(autoincrement())
+  usuarioId      String          @map("usuario_id")
+  usuario        Usuario         @relation(fields: [usuarioId], references: [id])
+  estado         EstadoPedido    @default(PENDIENTE_PAGO)
+  metodoEntrega  MetodoEntrega   @map("metodo_entrega")
+  nombreContacto String          @map("nombre_contacto")
+  telefono       String
+  direccion      String?
+  distrito       String?
+  referencia     String?
+  notas          String?
+  subtotal       Decimal         @db.Decimal(10, 2)
+  costoEnvio     Decimal         @map("costo_envio") @db.Decimal(10, 2)
+  total          Decimal         @db.Decimal(10, 2)
+  creadoEn       DateTime        @default(now()) @map("creado_en")
+  actualizadoEn  DateTime        @updatedAt @map("actualizado_en")
+  detalles       DetallePedido[]
+  pagos          Pago[]
+
+  @@index([usuarioId])
+  @@index([estado])
+  @@map("pedidos")
+}
+
+model DetallePedido {
+  id             Int      @id @default(autoincrement())
+  pedidoId       String   @map("pedido_id")
+  pedido         Pedido   @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  productoId     Int      @map("producto_id")
+  producto       Producto @relation(fields: [productoId], references: [id])
+  nombreProducto String   @map("nombre_producto")
+  precioUnitario Decimal  @map("precio_unitario") @db.Decimal(10, 2)
+  cantidad       Int
+  subtotal       Decimal  @db.Decimal(10, 2)
+
+  @@index([pedidoId])
+  @@map("detalle_pedido")
+}
+
+model Pago {
+  id                String        @id @default(cuid())
+  pedidoId          String        @map("pedido_id")
+  pedido            Pedido        @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  proveedor         ProveedorPago
+  estado            EstadoPago    @default(PENDIENTE)
+  monto             Decimal       @db.Decimal(10, 2)
+  // Mercado Pago: id de la preferencia de Checkout Pro.
+  referenciaExterna String?       @map("referencia_externa")
+  // Mercado Pago: id del pago. Simulado: código de operación generado.
+  idTransaccion     String?       @unique @map("id_transaccion")
+  metodo            String?
+  ultimos4          String?       @map("ultimos_4")
+  detalle           String?
+  creadoEn          DateTime      @default(now()) @map("creado_en")
+  actualizadoEn     DateTime      @updatedAt @map("actualizado_en")
+
+  @@index([pedidoId])
+  @@map("pagos")
+}
+
+model Cotizacion {
+  id            Int              @id @default(autoincrement())
+  usuarioId     String?          @map("usuario_id")
+  usuario       Usuario?         @relation(fields: [usuarioId], references: [id])
+  nombre        String
+  email         String
+  telefono      String
+  tipoMueble    String           @map("tipo_mueble")
+  ambiente      String?
+  ancho         Int?
+  alto          Int?
+  fondo         Int?
+  descripcion   String
+  presupuesto   String?
+  estado        EstadoCotizacion @default(NUEVA)
+  montoEstimado Decimal?         @map("monto_estimado") @db.Decimal(10, 2)
+  respuesta     String?
+  creadoEn      DateTime         @default(now()) @map("creado_en")
+  actualizadoEn DateTime         @updatedAt @map("actualizado_en")
+
+  @@index([estado])
+  @@map("cotizaciones")
+}
