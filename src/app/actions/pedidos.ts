@@ -61,8 +61,10 @@ export async function crearPedido(_prev: CheckoutState, formData: FormData): Pro
   });
   if (!parsed.success) {
     const f = z.flattenError(parsed.error).fieldErrors;
+    const vacio = "Tu carrito está vacío.";
     return {
-      error: f.items?.[0],
+      // Los detalles técnicos de zod (en inglés) no se muestran al cliente.
+      error: f.items ? (f.items[0] === vacio ? vacio : "Tu carrito tiene datos no válidos. Vacíalo y vuelve a agregar los productos.") : undefined,
       fieldErrors: {
         nombreContacto: f.nombreContacto?.[0],
         telefono: f.telefono?.[0],

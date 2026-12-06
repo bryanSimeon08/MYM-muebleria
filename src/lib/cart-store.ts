@@ -23,11 +23,25 @@ const EMPTY: CartItem[] = [];
 let cache: CartItem[] | null = null;
 const listeners = new Set<() => void>();
 
+/** Descarta entradas dañadas o de un formato anterior guardadas en el navegador. */
+function esItemValido(i: unknown): i is CartItem {
+  if (!i || typeof i !== "object") return false;
+  const v = i as Record<string, unknown>;
+  return (
+    Number.isInteger(v.productoId) && (v.productoId as number) > 0 &&
+    Number.isInteger(v.cantidad) && (v.cantidad as number) >= 1 &&
+    typeof v.slug === "string" && typeof v.nombre === "string" &&
+    typeof v.precio === "number" && typeof v.imagen === "string"
+  );
+}
+
 function read(): CartItem[] {
   if (cache) return cache;
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    cache = Array.isArray(parsed) ? parsed : [];
+    cache = Array.isArray(parsed)
+      ? parsed.filter(esItemValido).map((i) => ({ ...i, cantidad: Math.min(i.cantidad, MAX_CANTIDAD) }))
+      : [];
   } catch {
     cache = [];
   }
