@@ -32,7 +32,7 @@ export function AboutSection() {
                   Video representativo
                 </h3>
                 <VideoPlayer
-                  src="/videos/entrevista-taller.mp4"
+                  src="/videos/entrevista-taller-web.mp4"
                   poster="/images/entrevista-poster.jpg"
                   className="mt-3 aspect-video w-full rounded-lg border bg-black object-cover"
                 />
